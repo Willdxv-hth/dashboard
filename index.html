@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live dispatch · HTH owner dashboard</title>
+  <style>
+    body { margin: 0; background: #102422; color: white; font: 1rem system-ui; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <!-- Keep the login, API configuration and version in the game deployment. -->
+  <a href="/hth/#dashboard">Open the owner dashboard directly</a>
+  <script>
+    const frame = document.createElement('iframe')
+    frame.title = 'HTH owner dashboard'
+    frame.src = '/hth/#dashboard'
+    frame.onload = () => {
+      const app = frame.contentWindow
+      if (!frame.contentDocument?.getElementById('root')) {
+        frame.remove()
+        return
+      }
+      app.addEventListener('hashchange', () => {
+        if (!app.location.hash) window.location.replace('/hth/')
+      })
+    }
+    document.body.append(frame)
+  </script>
+</body>
+</html>
